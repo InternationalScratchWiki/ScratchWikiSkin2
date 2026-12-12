@@ -10,6 +10,9 @@
     overflow-y: auto;
     margin-top: 50px;
 }
+.dark-theme #view .left {
+    background-color: rgba(0, 0, 0, 0.65);
+}
 #view .right {
     margin: auto 0;
     width: 100%;
