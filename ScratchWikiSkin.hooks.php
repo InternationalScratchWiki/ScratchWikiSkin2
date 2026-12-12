@@ -3,6 +3,7 @@
 use MediaWiki\Hook\OutputPageBodyAttributesHook;
 use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\User\UserOptionsLookup;
+use MediaWiki\Html\Html;
 
 require_once __DIR__ . '/consts.php';
 

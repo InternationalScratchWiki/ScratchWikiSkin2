@@ -7,6 +7,7 @@
  */
 
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Title\Title;
 
 require_once __DIR__ . '/consts.php';
 
@@ -21,6 +22,7 @@ class ScratchWikiSkinTemplate extends BaseTemplate {
 		}
 		$userOptionsLookup = MediaWikiServices::getInstance()->getUserOptionsLookup();
 		$colorPref = $userOptionsLookup->getOption( $user, HEADER_COLOR_PREF );
+		$colorPref = is_string( $colorPref ) ? $colorPref : '';
 		$darkPref = $userOptionsLookup->getOption( $user, DARK_THEME_PREF );
 		?>
 <style>
@@ -101,29 +103,70 @@ $wordmarkH = $logos['wordmark']['height'] ?? 28;
 				</form>
 			</li>
 <?php
-// Start processing dropdown here so we know its output before it saves to the page, and we can use it earlier.
+
+
+$contentNavigation = $this->get( 'content_navigation' ) ?? [];
+// Pencil dropdown: ONLY page actions.
+// Pencil dropdown: page navigation and page actions only.
+$contentActionItems = [];
+
+$contentActionMenus = [
+	'associated-pages',
+	'views',
+	'actions'
+];
+
+foreach ( $contentActionMenus as $menu ) {
+	$menuItems = $contentNavigation[$menu] ?? [];
+
+	if ( !is_array( $menuItems ) ) {
+		continue;
+	}
+
+	foreach ( $menuItems as $key => $tab ) {
+		if ( !is_array( $tab ) ) {
+			continue;
+		}
+
+		if ( !empty( $tab['redundant'] ) ) {
+			continue;
+		}
+
+		$contentActionItems[$key] = $tab;
+	}
+}
 $personalUrls = [];
 $echoUnread = 0;
-foreach ($this->data['personal_urls'] as $key => $tab) {
-	// additional class for non-link items
-	if (!array_key_exists('href', $tab)) {
-		if (!array_key_exists('class', $tab)) $tab['class'] = [];
-		if (is_array($tab['class'])) array_push($tab['class'], 'no-link');
-		else $tab['class'] .= ' no-link';
+
+// Notifications are handled separately, not in the account dropdown.
+$notifications = $contentNavigation['notifications'] ?? [];
+
+foreach ( $notifications as $key => $tab ) {
+	if ( $key === 'notifications-alert' ) {
+		$echoUnread = (int)( $tab['data']['counter-num'] ?? 0 );
 	}
-	// treat "You have a new Talk page message" as 1 notification...
-	if (array_key_exists('class', $tab) && is_array($tab['class']) && in_array('mw-echo-alert', $tab['class'])) {
-		// ...if not already counted
-		if ($echoUnread === 0) $echoUnread = 1;
-		continue; // don't include the item in personal URLs
-	}
-	// skip other Echo notices
-	if (strpos($key, 'notifications') !== false) {
-		// get number of Echo notifications
-		if ($key === 'notifications-alert') $echoUnread = $tab['data']['counter-num'] ?? $echoUnread;
-		continue; // don't include the item in personal URLs
-	}
-	array_push($personalUrls, $this->getSkin()->makeListItem($key, $tab));
+}
+
+// Only these three groups belong in the account dropdown.
+$personalMenus = [
+	'user-interface-preferences',
+	'user-page',
+	'user-menu'
+];
+
+$personalTools = [];
+
+foreach ( $personalMenus as $menu ) {
+	$personalTools = array_merge(
+		$personalTools,
+		$contentNavigation[$menu] ?? []
+	);
+}
+
+$personalUrls = [];
+
+foreach ( $personalTools as $key => $tab ) {
+	$personalUrls[] = $this->getSkin()->makeListItem( $key, $tab );
 }
 // ONLY output this if Echo extension is turned on and user is logged in. Otherwise don't put it there.
 if (ExtensionRegistry::getInstance()->isLoaded("Echo") && $user->isRegistered()) { ?>
@@ -136,8 +179,8 @@ if (ExtensionRegistry::getInstance()->isLoaded("Echo") && $user->isRegistered())
 			<li class="link right content-actions">
 				<a class="dropdown-toggle" href="?action=edit"><div></div></a>
 				<ul class="dropdown">
-<?php foreach ($this->data['content_actions'] as $key => $tab) { ?>
-					<?=$this->getSkin()->makeListItem($key, $tab)?>
+<?php foreach ( $contentActionItems as $key => $tab ) { ?>
+	<?=$this->getSkin()->makeListItem( $key, $tab )?>
 <?php } ?>
 				</ul>
 			</li>

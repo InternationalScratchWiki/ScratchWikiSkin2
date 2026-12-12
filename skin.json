@@ -1,3 +1,4 @@
+
 {
 	"name": "ScratchWikiSkin",
 	"author": "Original skin by JSO. Rewrite to update style and registration by Kenny2scratch. Contributions made from jvvg, blob8108, scmb1, -PRO-,",
@@ -7,7 +8,24 @@
 	"license-name": "MIT",
 	"type": "skin",
 	"ValidSkinNames": {
-		"scratchwikiskin2": "ScratchWikiSkin"
+		"scratchwikiskin2": {
+			"class": "SkinScratchWikiSkin",
+			"args": [
+				{
+					"name": "scratchwikiskin2",
+					"menus": [
+						"associated-pages",
+						"views",
+						"actions",
+						"variants",
+						"user-page",
+						"user-interface-preferences",
+						"notifications",
+						"user-menu"
+					]
+				}
+			]
+		}
 	},
 	"AutoloadClasses": {
 		"SkinScratchWikiSkin": "ScratchWikiSkin.skin.php",
@@ -86,6 +104,6 @@
 	},
 	"manifest_version": 2,
 	"requires": {
-		"MediaWiki": ">= 1.35.0"
+		"MediaWiki": ">= 1.47.0"
 	}
 }
