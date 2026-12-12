@@ -6,9 +6,13 @@ body.dark-theme {
     --dark-bg-4: #2c2f33;
     --dark-border-1: #bfbfbf;
     --link-color: #5da8ed;
+    --background-color-error-subtle: #100;
+    --background-color-warning-subtle: #110;
+    --background-color-notice-subtle: #001;
     color: var(--font-color);
 }
 
+.dark-theme .mw-heading,
 .dark-theme h1,
 .dark-theme h2,
 .dark-theme h3,
@@ -93,8 +97,8 @@ body.dark-theme {
     color: var(--font-color);
 }
 
-.dark-theme #content h1,
-.dark-theme #content h2 {
+.dark-theme #content .mw-heading1,
+.dark-theme #content .mw-heading2 {
     border-bottom-color: var(--font-color);
 }
 
@@ -451,6 +455,12 @@ body.dark-theme {
 }
 
 /* Fix editing */
+.dark-theme .mw-editsection-bracket,
+.dark-theme .mw-editsection-divider,
+.dark-theme .mw-editsection a::before,
+.dark-theme .mw-editsection a::after {
+    color: var(--dark-border-1);
+}
 .dark-theme .wikiEditor-ui-toolbar {
     background-color: var(--dark-bg-1);
 }

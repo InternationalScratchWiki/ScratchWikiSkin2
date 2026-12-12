@@ -57,26 +57,40 @@ h5 {
     margin: 0;
     border: 0;
     padding: 0;
-    color: #6b6b6b;
+    color: #575e75;
+    line-height: 1.7em;
     font-weight: bold;
 }
 
+.mw-heading {
+    /* MediaWiki does some stupid inherit stuff that we have to counteract */
+    padding: 0;
+    color: #575e75;
+    line-height: 1.7em;
+    font-weight: bold;
+}
+
+.mw-heading1,
 h1 {
     font-size: 24px;
 }
 
+.mw-heading2,
 h2 {
     font-size: 21px;
 }
 
+.mw-heading3,
 h3 {
     font-size: 16px;
 }
 
+.mw-heading4,
 h4 {
     font-size: 14px;
 }
 
+.mw-heading5,
 h5 {
     font-size: 12px;
 }
@@ -86,6 +100,9 @@ strong {
     font-weight: 500;
 }
 
+p {
+    color: #575e75;
+}
 
 /* Links */
 
@@ -107,19 +124,6 @@ a:hover {
 }
 
 /* Classes */
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-    line-height: 1.7em;
-    color: #575e75;
-}
-
-p {
-    color: #575e75;
-}
 
 .box-content {
     font-size: 13px;
@@ -875,8 +879,8 @@ dl dt {
     line-height: inherit;
 }
 
-#content h1,
-#content h2 {
+#content .mw-heading1,
+#content .mw-heading2 {
     border-bottom: 1px solid #111;
 }
 
@@ -908,13 +912,17 @@ dl dt {
     margin: 0.2em 0;
 }
 
+#content .mw-heading,
 #content h1,
 #content h2,
 #content h3,
 #content h4,
 #content h5 {
-    margin-bottom: 1em;
     color: inherit;
+}
+
+#content .mw-heading {
+    margin-bottom: 1em;
 }
 
 #content dl {
